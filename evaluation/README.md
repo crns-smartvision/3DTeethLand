@@ -51,7 +51,7 @@ or
 ### 2. `score.py`
 
 This script scores a prediction CSV file by calculating various metrics including mean Average Precision (mAP) and mean Average Recall (mAR)
-at multiple distance threshold.
+at 30 distance thresholds from 0.1 to 3.0 mm (step 0.1 mm).
 
 
 #### Usage

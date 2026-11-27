@@ -35,7 +35,8 @@ def score(gt_all, pred_all_map):
         "OuterPoint": [],
         "FacialPoint": []
     }
-    for i in range(0, 30):
+    # 30 distance thresholds from 0.1 to 3.0 mm (step 0.1 mm)
+    for i in range(1, 31):
         dist_thresh = 0.1 * i
         rec, prec, ap = eval_map(pred_all_map, gt_all, dist_thresh=dist_thresh)
         score_dict[str(i)] = ap

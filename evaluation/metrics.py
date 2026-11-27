@@ -210,7 +210,8 @@ def calculate_metrics_per_scan(pred_submission, gt_all):
         gt = filter_scan(gt_all, scan)
         pred = filter_scan(pred_all_map, scan)
         # define distance threshold
-        for i in range(0, 30):
+        # 30 distance thresholds from 0.1 to 3.0 mm (step 0.1 mm)
+        for i in range(1, 31):
             dist_thresh = 0.1 * i
             rec, prec, ap = eval_map(pred, gt, dist_thresh=dist_thresh)
             metrics[str(i)] = ap

@@ -99,6 +99,9 @@ def bootstrap_compare(metrics_dict, scan_names, alpha=0.001, n_bootstraps=100, r
 
 
 if __name__ == "__main__":
+    # Fixed random seed: the ranking scores reported in the paper were obtained with seed 0
+    random.seed(0)
+
     # Calculate metrics
     predictions_path = "./teams_predictions/final"
     with open('ground_truth_private_test.pkl', 'rb') as fp:
